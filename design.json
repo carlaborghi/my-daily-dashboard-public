@@ -1,0 +1,11 @@
+{
+  "name": "My Daily Dashboard",
+  "brand": "#7c3aed",
+  "logo": null,
+  "pageTypes": [
+    "dashboard"
+  ],
+  "audience": "Solo yo",
+  "lang": "es-AR",
+  "skillVersion": "1.0.1"
+}

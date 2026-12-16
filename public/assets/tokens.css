@@ -1,0 +1,105 @@
+/* =========================================================
+   Tokens del diseño estándar
+   - Lo único que cambia por proyecto es --brand.
+   - Claro/oscuro: sigue al dispositivo; se fuerza con
+     <html data-theme="light|dark">.
+   ========================================================= */
+:root {
+  color-scheme: light dark;
+
+  /* Marca (se define por proyecto) */
+  --brand: #1d4f91;
+  --on-brand: #ffffff;
+  --brand-strong: color-mix(in oklab, var(--brand) 82%, black);
+  --brand-soft: light-dark(
+    color-mix(in oklab, var(--brand) 11%, white),
+    color-mix(in oklab, var(--brand) 24%, #1a1a19)
+  );
+  /* Marca usada como texto/borde: más clara en oscuro para contraste */
+  --brand-text: light-dark(var(--brand), color-mix(in oklab, var(--brand) 45%, white));
+  /* Texto de marca sobre --brand-soft (avatar, badges, íconos destacados) */
+  --brand-on-soft: light-dark(color-mix(in oklab, var(--brand) 75%, black), color-mix(in oklab, var(--brand) 35%, white));
+
+  /* Neutros */
+  --bg: light-dark(#f5f5f3, #111110);
+  --surface: light-dark(#ffffff, #1a1a19);
+  --surface-2: light-dark(#f9f9f7, #222220);
+  --ink: light-dark(#1c1b19, #f1f0ed);
+  --muted: light-dark(#5f5c57, #a9a59f);
+  --line: light-dark(#e4e2de, #31302d);
+  --line-soft: light-dark(#efeeeb, #262624);
+  --highlight: light-dark(#fff3c4, #3d3415);
+
+  /* Estados (verde = positivo, rojo = negativo; nunca decorativos) */
+  --ok: light-dark(#17624a, #5cc99a);
+  --ok-soft: light-dark(#e3f1eb, #15302a);
+  --warn: light-dark(#6b4e00, #e9bd55);
+  --warn-soft: light-dark(#fff6dc, #352b10);
+  --bad: light-dark(#a8322b, #f28b82);
+  --bad-soft: light-dark(#fbeceb, #3a1d1b);
+  --info: light-dark(#1d4f91, #8fb4ec);
+  --info-soft: light-dark(#e6eef9, #1a2a40);
+
+  /* Series de gráficos */
+  --series-1: var(--brand-text);
+  --series-2: light-dark(#d9622b, #f0955e);
+  --series-3: light-dark(#7a8794, #8d99a6);
+
+  /* Tipografía */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-md: 18px;
+  --text-lg: 22px;
+  --text-xl: clamp(24px, 3.2vw, 28px);
+  --text-2xl: clamp(28px, 4.5vw, 36px);
+  --text-display: clamp(34px, 6.5vw, 56px);
+  --leading: 1.5;
+  --leading-tight: 1.15;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Espaciado (base 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radios */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Sombras (light-dark() solo acepta colores: se arman con tokens de color) */
+  --shadow-color: light-dark(rgb(20 18 15 / .07), rgb(0 0 0 / .5));
+  --shadow-ring: light-dark(rgb(20 18 15 / 0), rgb(255 255 255 / .06));
+  --shadow-sm: 0 1px 2px var(--shadow-color), 0 0 0 1px var(--shadow-ring);
+  --shadow-md: 0 1px 3px var(--shadow-color), 0 6px 16px var(--shadow-color), 0 0 0 1px var(--shadow-ring);
+  --shadow-lg: 0 12px 32px light-dark(rgb(20 18 15 / .16), rgb(0 0 0 / .6)), 0 0 0 1px light-dark(rgb(20 18 15 / .06), rgb(255 255 255 / .08));
+
+  /* Tamaños y layout */
+  --tap-min: 44px;
+  --topbar-h: 64px;
+  --bottomnav-h: 64px;
+  --container: 1160px;
+  --container-narrow: 720px;
+
+  /* Movimiento */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
